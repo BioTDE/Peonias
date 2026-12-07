@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08060a">
+<title>Peonías</title>
+<style>
+  /* --u = cuánto más grande (o chico) es el escenario que el diseño original de 600 x 750 px.
+     Todo (letras, botones) se multiplica por --u, igual que en mensaje.py. */
+  :root { --u: 1; --texto: #f5ece6; --fondo: #08060a;
+          --fuente: Georgia, "Noto Serif", "Times New Roman", serif; }
+  html, body { margin: 0; height: 100%; background: var(--fondo); overflow: hidden;
+               touch-action: none; user-select: none; -webkit-user-select: none;
+               -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #escenario { position: fixed; pointer-events: none; }
+  .unidad { position: absolute; margin: 0; color: var(--texto); font-family: var(--fuente);
+            line-height: 1.35; opacity: 0; overflow-wrap: break-word;
+            text-shadow: 0 0 calc(var(--u) * 6px) var(--fondo), 0 0 2px var(--fondo); }
+  #pregunta { position: absolute; top: 2.5%; left: 6%; width: 88%; text-align: center;
+              opacity: 0; transition: opacity 1.6s ease; display: none; }
+  #pregunta p, #respuesta { margin: 0; color: var(--texto); font-family: var(--fuente);
+              font-size: max(15px, calc(var(--u) * 19.4px)); line-height: 1.35;
+              text-shadow: 0 0 6px var(--fondo); }
+  #botones { display: flex; gap: 3%; justify-content: center; flex-wrap: wrap;
+             margin-top: calc(var(--u) * 16px); }
+  #botones button { pointer-events: auto; flex: 1 1 44%; max-width: 47%;
+             min-height: max(42px, calc(var(--u) * 36px)); padding: 0.4em 0.6em;
+             background: #1d1418; color: var(--texto); border: 1px solid #8a5d6b;
+             border-radius: calc(var(--u) * 5px); font-family: var(--fuente);
+             font-size: max(13px, calc(var(--u) * 14.6px)); cursor: pointer; }
+  #botones button:active, #botones button:hover { background: #3a2630; }
+  #botones.columna button { flex-basis: 100%; max-width: 75%; }
+  #respuesta { position: absolute; top: 3.5%; left: 6%; width: 88%; text-align: center;
+               opacity: 0; transition: opacity 1.6s ease; }
+  #pista { position: absolute; bottom: 1.2%; width: 100%; margin: 0; text-align: center;
+           color: var(--texto); font-family: var(--fuente); opacity: 0;
+           font-size: max(11px, calc(var(--u) * 11.8px)); }
+  #sonido { position: fixed; z-index: 5; top: max(8px, env(safe-area-inset-top)); right: 10px;
+            background: none; border: 0; color: var(--texto); opacity: 0.45; font-size: 22px;
+            padding: 8px 10px; cursor: pointer; display: none; }
+  #inicio { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 10px; background: var(--fondo);
+            color: var(--texto); font-family: var(--fuente); text-align: center;
+            transition: opacity 1.2s ease; cursor: pointer; }
+  #inicio .grande { font-size: 19px; opacity: 0.85; margin: 0; }
+  #inicio .chica { font-size: 13px; opacity: 0.45; margin: 0; }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<div id="escenario">
+  <div id="textos"></div>
+  <div id="pregunta"><p id="pregunta-texto"></p><div id="botones"></div></div>
+  <p id="respuesta"></p>
+  <p id="pista"></p>
+</div>
+<button id="sonido" aria-label="Música">♪</button>
+<div id="inicio">
+  <p class="grande" id="cargando">cargando…</p>
+  <p class="grande oculto" id="toca">toca la pantalla para empezar</p>
+  <p class="chica oculto" id="volumen">sube el volumen ♪</p>
+</div>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
