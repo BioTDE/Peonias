@@ -40,7 +40,8 @@ function gauss() {                    // número aleatorio con distribución nor
 }
 
 async function cargarEscenas() {
-  const buf = await (await fetch('escenas.bin')).arrayBuffer();
+  // cache: 'no-cache' -> el navegador pregunta si escenas.bin cambió antes de usar su copia guardada
+  const buf = await (await fetch('escenas.bin', { cache: 'no-cache' })).arrayBuffer();
   const esc = {};
   let off = 0;
   for (const nombre of D.orden) {
