@@ -357,6 +357,11 @@ function mostrarPregunta() {
     b.addEventListener('pointerup', ev => ev.stopPropagation());
     botones.appendChild(b);
   }
+  // El mensaje final se desvanece para que la pregunta quede sola con las manos y la flor
+  // (vuelve a aparecer cuando ella responde)
+  const ahora = ahoraSeg();
+  A.textoGuardado = unidades.filter(u => u.tOn !== null && u.tOff === null);
+  for (const u of A.textoGuardado) ocultar(u, ahora);
   caja.style.display = 'block';
   requestAnimationFrame(() => { caja.style.opacity = 1; });
 }
@@ -370,6 +375,10 @@ function responder(respuesta) {
   const r = document.getElementById('respuesta');
   r.textContent = respuesta;
   setTimeout(() => { r.style.opacity = 1; }, 500);
+  // Regresa el mensaje final, poco después de la respuesta
+  setTimeout(() => {
+    for (const u of A.textoGuardado || []) { u.tOff = null; mostrar(u, ahoraSeg()); }
+  }, 1300);
   A.tBrillo = ahora;
   soltarPetalos(ahora, 26);
 }
